@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSDim Store — Services Numériques & Solutions GSM au Mali</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root { --bg-main:#0f0e1a; --bg-card:#19172c; --border-soft:rgba(255,255,255,.08); --accent:#7c3aed; --accent-hover:#6d28d9; --online:#22c55e; }
+    body { background-color:var(--bg-main); color:#f3f4f6; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    .ticker-wrap { overflow:hidden; background:linear-gradient(90deg,#4c1d95,#7c3aed,#059669); padding:8px 0; white-space:nowrap; }
+    .ticker-track { display:inline-flex; gap:28px; animation:ticker-scroll 28s linear infinite; }
+    @keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .ticker-item { display:inline-flex; align-items:center; gap:8px; color:#fff; font-size:.9rem; text-decoration:none; }
+    .status-badge { padding:2px 10px; border-radius:999px; font-size:.72rem; font-weight:700; text-transform:uppercase; background:var(--online); color:#052e16; }
+    .announce-bar { background:#141224; color:#e5e7eb; font-size:.88rem; padding:6px 12px; border-bottom:1px dashed rgba(34,197,94,.5); }
+    .site-header { background:rgba(25,23,44,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border-soft); position:sticky; top:0; z-index:1020; }
+    .btn-accent { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn-accent:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:#fff; }
+    .profile-pill { background:linear-gradient(90deg,#6d28d9,#7c3aed); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:4px 14px 4px 6px; color:#fff; display:inline-flex; align-items:center; gap:10px; }
+    .profile-avatar { width:34px; height:34px; border-radius:50%; border:1.5px solid rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center; }
+    .panel-card { background:var(--bg-card); border:1px solid var(--border-soft); border-radius:16px; overflow:hidden; }
+    .section-title { border-left:4px solid var(--accent); padding-left:12px; font-size:1.05rem; font-weight:700; text-transform:uppercase; }
+    .service-card { position:relative; }
+    .service-link { text-decoration:none; color:inherit; display:flex; gap:14px; padding:14px; border-radius:12px; cursor:pointer; }
+    .service-link:hover { background:rgba(255,255,255,.05); }
+    .service-thumb { width:88px; height:64px; border-radius:10px; background:linear-gradient(135deg,#2e1065,#1e1b4b); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#a78bfa; flex-shrink:0; }
+    .btn-del-srv { position:absolute; top:8px; right:8px; z-index:5; }
+    .balance-hero { background:linear-gradient(135deg,#5b21b6,#7c3aed); border-radius:18px; padding:24px; color:#fff; }
+    .balance-sub { background:rgba(255,255,255,.14); border-radius:12px; padding:12px 16px; }
+    .stat-tile { border-radius:16px; padding:18px 20px; color:#fff; display:flex; align-items:center; gap:16px; }
+  </style>
+</head>
+<body>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">Mango Panel <span class="status-badge">En ligne</span></span>
+      <span class="ticker-item">Crystal Panel <span class="status-badge">En ligne</span></span>
+      <span class="ticker-item">IRON Pro Panel <span class="status-badge">En ligne</span></span>
+      <span class="ticker-item">24H Sports <span class="status-badge">En ligne</span></span>
+      <span class="ticker-item">Mango Panel <span class="status-badge">En ligne</span></span>
+      <span class="ticker-item">Crystal Panel <span class="status-badge">En ligne</span></span>
+    </div>
+  </div>
+
+  <div class="announce-bar text-center">
+    🟢 Support 24/7 : <strong>Wave • Orange Money • Moov Money</strong>
+    <a href="https://wa.me/22375679586" target="_blank" rel="noopener" class="ms-2 text-success fw-semibold text-decoration-none">+223 75 67 95 86</a> |
+    <a href="https://wa.me/22360380324" target="_blank" rel="noopener" class="text-success fw-semibold text-decoration-none">+223 60 38 03 24</a>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container py-2">
+      <a class="navbar-brand fw-bold text-white" href="#viewCatalog">TSDim <span class="text-primary">Store</span></a>
+      <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
+        <select id="currencySelect" class="form-select form-select-sm w-auto">
+          <option value="XOF" selected>XOF (FCFA)</option>
+          <option value="USD">USD ($)</option>
+        </select>
+        <button id="adminPanelBtn" class="btn btn-warning btn-sm d-none" data-bs-toggle="modal" data-bs-target="#adminModal">
+          <i class="bi bi-shield-lock me-1"></i> Gérer (Admin)
+        </button>
+        <div id="userMenu" class="dropdown d-none">
+          <button class="profile-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <span class="profile-avatar"><i class="bi bi-person"></i></span>
+            <span class="text-start lh-1 me-1">
+              <span id="userNameText" class="d-block fw-bold small">CLIENT</span>
+              <span id="userRoleText" class="d-block opacity-75" style="font-size:.65rem;">CUSTOMER</span>
+            </span>
+            <span class="border-start border-light border-opacity-50 ps-2 fw-bold small" id="userBalanceText">0 FCFA</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" data-nav="dashboard">Dashboard</button></li>
+            <li><button class="dropdown-item" data-nav="orders">Order History</button></li>
+            <li><button class="dropdown-item" data-nav="statement">Statement</button></li>
+            <li><button class="dropdown-item" data-nav="invoice">Invoice</button></li>
+            <li><button class="dropdown-item" data-nav="balance">Add Balance</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger" id="logoutBtn">Logout</button></li>
+          </ul>
+        </div>
+        <button id="loginOpenBtn" class="btn btn-accent btn-sm px-3" data-bs-toggle="modal" data-bs-target="#authModal">Connexion / Inscription</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+    <div id="viewCatalog">
+      <div id="catalog"></div>
+    </div>
+
+    <div id="viewAccount" class="d-none">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold mb-0">Espace Client — <span id="accTitle">Dashboard</span></h2>
+          <small class="text-secondary" id="accSubtitle"></small>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-light btn-sm" id="backCatalogBtn">← Catalogue</button>
+          <button class="btn btn-success btn-sm" data-nav="balance">+ Add Balance</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <div class="list-group" id="accountSidebar">
+            <button class="list-group-item list-group-item-action active" data-nav="dashboard">Dashboard</button>
+            <button class="list-group-item list-group-item-action" data-nav="orders">Order History</button>
+            <button class="list-group-item list-group-item-action" data-nav="statement">Statement</button>
+            <button class="list-group-item list-group-item-action" data-nav="invoice">Invoice</button>
+            <button class="list-group-item list-group-item-action" data-nav="balance">Add Balance</button>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div id="tabDashboard" class="row g-4">
+            <div class="col-md-6">
+              <div class="balance-hero h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="small opacity-75">Available Balance</div>
+                  <div class="display-6 fw-bold my-2" id="dashBalance">0 FCFA</div>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6"><div class="balance-sub small"><div class="opacity-75">Locked Balance</div><strong id="dashLocked">0 FCFA</strong></div></div>
+                  <div class="col-6"><div class="balance-sub small"><div class="opacity-75">Total Receipts</div><strong id="dashReceipts">0 FCFA</strong></div></div>
+                </div>
+                <button class="btn btn-light text-dark fw-semibold w-100" data-nav="balance">+ Add Balance</button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="row g-3">
+                <div class="col-6"><div class="stat-tile" style="background:#4b5563;"><i class="bi bi-hourglass-split"></i><div><div class="small">Waiting...</div><div class="fw-bold" id="cntWaiting">0 Order</div></div></div></div>
+                <div class="col-6"><div class="stat-tile" style="background:#d97706;"><i class="bi bi-clock-history"></i><div><div class="small">In Process</div><div class="fw-bold" id="cntProcess">0 Order</div></div></div></div>
+                <div class="col-6"><div class="stat-tile" style="background:#059669;"><i class="bi bi-check2-circle"></i><div><div class="small">Success</div><div class="fw-bold" id="cntSuccess">0 Order</div></div></div></div>
+                <div class="col-6"><div class="stat-tile" style="background:#dc2626;"><i class="bi bi-x-circle"></i><div><div class="small">Rejected</div><div class="fw-bold" id="cntRejected">0 Order</div></div></div></div>
+                <div class="col-12"><div class="stat-tile" style="background:#10b981;"><i class="bi bi-bag-check-fill"></i><div><div class="small">Total Orders Placed</div><div class="fw-bold" id="cntTotal">0 Order</div></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tabOrders" class="panel-card p-4 d-none">
+            <h5 class="fw-bold mb-3">Order History</h5>
+            <div class="table-responsive">
+              <table class="table table-dark table-sm small mb-0">
+                <thead><tr><th>Date</th><th>Client</th><th>Service</th><th>Qté</th><th>Total</th><th>Statut</th></tr></thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabStatement" class="panel-card p-4 d-none">
+            <h5 class="fw-bold mb-3">Statement</h5>
+            <div class="table-responsive">
+              <table class="table table-dark table-sm small mb-0">
+                <thead><tr><th>Date</th><th>Compte</th><th>Type</th><th>Description</th><th>Montant</th></tr></thead>
+                <tbody id="statementTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabInvoice" class="panel-card p-4 d-none">
+            <h5 class="fw-bold mb-3">Invoice</h5>
+            <div id="invoicesList" class="d-grid gap-2"></div>
+          </div>
+
+          <div id="tabBalance" class="panel-card p-4 d-none">
+            <h5 class="fw-bold mb-2">Add Balance (Wave • Orange Money • Moov Money)</h5>
+            <form id="addBalanceForm" class="row g-3">
+              <div class="col-md-4"><label class="form-label small">Montant (FCFA)</label><input type="number" id="topupFcfa" class="form-control" min="500" step="500" value="5000" required></div>
+              <div class="col-md-4"><label class="form-label small">Moyen</label><select id="topupMethod" class="form-select"><option>Wave Mali</option><option>Orange Money</option><option>Moov Money</option></select></div>
+              <div class="col-md-4"><label class="form-label small">Référence / Téléphone</label><input type="text" id="topupRef" class="form-control" required></div>
+              <div class="col-12"><button type="submit" class="btn btn-success">Enregistrer la demande & ouvrir WhatsApp</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modale Connexion / Inscription -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content panel-card">
+        <div class="modal-header">
+          <ul class="nav nav-pills">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabLogin">Connexion</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRegister">Créer un compte</button></li>
+          </ul>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body tab-content">
+          <div class="tab-pane fade show active" id="tabLogin">
+            <form id="loginForm">
+              <div class="mb-3"><label class="form-label small">Email</label><input type="email" id="loginEmail" class="form-control" required></div>
+              <div class="mb-3"><label class="form-label small">Mot de passe</label><input type="password" id="loginPass" class="form-control" required></div>
+              <button type="submit" class="btn btn-accent w-100">Se connecter</button>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="tabRegister">
+            <form id="registerForm">
+              <div class="mb-3"><label class="form-label small">Nom complet</label><input type="text" id="regName" class="form-control" required></div>
+              <div class="mb-3"><label class="form-label small">Email</label><input type="email" id="regEmail" class="form-control" required></div>
+              <div class="mb-3"><label class="form-label small">Mot de passe</label><input type="password" id="regPass" class="form-control" minlength="6" required></div>
+              <button type="submit" class="btn btn-success w-100">Créer mon compte</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Admin : Services + Recharger un client -->
+  <div class="modal fade" id="adminModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content panel-card">
+        <div class="modal-header">
+          <ul class="nav nav-pills">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#admCredit">Recharger Client</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#admService">Ajouter Service</button></li>
+          </ul>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body tab-content">
+          <div class="tab-pane fade show active" id="admCredit">
+            <form id="creditClientForm" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small">Email du client</label>
+                <input type="email" id="creditEmail" class="form-control" list="clientsDatalist" placeholder="client@exemple.com" required>
+                <datalist id="clientsDatalist"></datalist>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Montant à ajouter (FCFA)</label>
+                <input type="number" id="creditFcfa" class="form-control" min="100" step="100" value="5000" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small">Note / Référence paiement</label>
+                <input type="text" id="creditNote" class="form-control" value="Wave / Orange Money validé">
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-success w-100 fw-semibold">Créditer le solde du client</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="tab-pane fade" id="admService">
+            <form id="addServiceForm" class="row g-3">
+              <div class="col-md-6"><label class="form-label small">Catégorie</label><input type="text" id="newCat" class="form-control" required></div>
+              <div class="col-md-6"><label class="form-label small">Nom du service</label><input type="text" id="newTitle" class="form-control" required></div>
+              <div class="col-md-4"><label class="form-label small">Prix (USD)</label><input type="number" step="0.01" id="newUsd" class="form-control" required></div>
+              <div class="col-md-4"><label class="form-label small">Délai</label><input type="text" id="newDelivery" class="form-control" value="Instantané" required></div>
+              <div class="col-md-4"><label class="form-label small">Icône</label><input type="text" id="newIcon" class="form-control" value="bi-box-seam"></div>
+              <div class="col-12"><button type="submit" class="btn btn-warning w-100 fw-semibold">Ajouter ce service</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Commande -->
+  <div class="modal fade" id="serviceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content panel-card">
+        <div class="modal-header"><h5 class="modal-title" id="srvTitle">Service</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="fs-4 fw-bold text-primary mb-2" id="srvTotal">0 FCFA</div>
+          <div class="row g-2 mb-3">
+            <div class="col-4"><input type="number" id="srvQty" class="form-control" value="1" min="1" max="50"></div>
+            <div class="col-8"><input type="text" id="srvTarget" class="form-control" placeholder="IMEI / ID / Compte"></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="srvPayBalanceBtn" class="btn btn-accent">Payer avec mon solde</button>
+            <a id="srvWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-success">WhatsApp 75 67 95 86</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJbmtcefRtI6Hw5roUcOLmQ2VnuZEIju6yjVfd3M2sHARypL4Gjbj9F7YFWbUe70nL/exec"; // Collez ici l'URL /exec de Code.gs
+    const WHATSAPP_NUMBER_1 = "22375679586";
+    const RATE_XOF = 600;
+
+    const DEFAULT_SERVICES = [
+      { id:"1", category:"Services MDM", title:"Tecno, Itel, Infinix MDM Remove by IMEI", usd:20.89, delivery:"1-24h", icon:"bi-phone-flip" },
+      { id:"2", category:"Abonnements IPTV", title:"NEO 4K PRO IPTV — 1 Mois", usd:7.5, delivery:"Instantané", icon:"bi-tv" }
+    ];
+
+    const lsGet = (k,f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
+    const lsSet = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+    if (!localStorage.getItem("tsdim_users")) {
+      lsSet("tsdim_users", [{ id:"admin", name:"Admin TSDim", email:"admin@tsdim-mali.com", password:"admin123", role:"ADMIN", balanceFcfa:0 }]);
+    }
+    if (!localStorage.getItem("tsdim_services")) lsSet("tsdim_services", DEFAULT_SERVICES);
+    if (!localStorage.getItem("tsdim_orders")) lsSet("tsdim_orders", []);
+    if (!localStorage.getItem("tsdim_statements")) lsSet("tsdim_statements", []);
+
+    let currentUser = lsGet("tsdim_session", null);
+    let services = lsGet("tsdim_services", DEFAULT_SERVICES);
+    let activeService = null;
+
+    const currencySelect = document.getElementById("currencySelect");
+    const serviceModal = new bootstrap.Modal(document.getElementById("serviceModal"));
+    const authModal = new bootstrap.Modal(document.getElementById("authModal"));
+    const adminModal = new bootstrap.Modal(document.getElementById("adminModal"));
+
+    const fcfaFromUsd = (usd) => Math.round((Number(usd) * RATE_XOF) / 50) * 50;
+    const formatFcfa = (fcfa) => currencySelect.value === "USD" ? `${(Number(fcfa)/RATE_XOF).toFixed(2)} USD` : `${Number(fcfa).toLocaleString("fr-FR")} FCFA`;
+
+    function syncUsersDatalist() {
+      const users = lsGet("tsdim_users", []);
+      document.getElementById("clientsDatalist").innerHTML = users.map(u => `<option value="${u.email}">${u.name}</option>`).join("");
+    }
+
+    function updateAuthUI() {
+      const isLogged = !!currentUser;
+      const isAdmin = isLogged && currentUser.role === "ADMIN";
+      document.getElementById("loginOpenBtn").classList.toggle("d-none", isLogged);
+      document.getElementById("userMenu").classList.toggle("d-none", !isLogged);
+      document.getElementById("adminPanelBtn").classList.toggle("d-none", !isAdmin);
+      if (isLogged) {
+        document.getElementById("userNameText").textContent = currentUser.name.toUpperCase();
+        document.getElementById("userRoleText").textContent = isAdmin ? "ADMIN" : "CUSTOMER";
+        document.getElementById("userBalanceText").textContent = formatFcfa(currentUser.balanceFcfa || 0);
+      }
+      syncUsersDatalist();
+      renderCatalog();
+      renderAccountViews();
+    }
+
+    function openAccountSection(section) {
+      if (!currentUser) { authModal.show(); return; }
+      document.getElementById("viewCatalog").classList.add("d-none");
+      document.getElementById("viewAccount").classList.remove("d-none");
+      const map = { dashboard:"Dashboard", orders:"Order History", statement:"Statement", invoice:"Invoice", balance:"Add Balance" };
+      const tabMap = { dashboard:"tabDashboard", orders:"tabOrders", statement:"tabStatement", invoice:"tabInvoice", balance:"tabBalance" };
+      document.getElementById("accTitle").textContent = map[section] || "Dashboard";
+      document.getElementById("accSubtitle").textContent = `${currentUser.name} • ${currentUser.email}`;
+      Object.values(tabMap).forEach(id => document.getElementById(id).classList.toggle("d-none", id !== tabMap[section]));
+      renderAccountViews();
+    }
+
+    function renderAccountViews() {
+      if (!currentUser) return;
+      const allOrders = lsGet("tsdim_orders", []);
+      const orders = currentUser.role === "ADMIN" ? allOrders : allOrders.filter(o => o.userEmail === currentUser.email);
+      const allStmt = lsGet("tsdim_statements", []);
+      const stmts = currentUser.role === "ADMIN" ? allStmt : allStmt.filter(s => s.userEmail === currentUser.email);
+
+      document.getElementById("dashBalance").textContent = formatFcfa(currentUser.balanceFcfa || 0);
+      document.getElementById("dashLocked").textContent = formatFcfa(0);
+      const receipts = stmts.filter(s => s.type === "CREDIT_ADMIN").reduce((a,b) => a + Number(b.amountFcfa||0), 0);
+      document.getElementById("dashReceipts").textContent = formatFcfa(receipts);
+
+      document.getElementById("cntWaiting").textContent = `${orders.filter(o=>o.status==="Waiting").length} Order`;
+      document.getElementById("cntProcess").textContent = `${orders.filter(o=>o.status==="In Process").length} Order`;
+      document.getElementById("cntSuccess").textContent = `${orders.filter(o=>o.status==="Success").length} Order`;
+      document.getElementById("cntRejected").textContent = `${orders.filter(o=>o.status==="Rejected").length} Order`;
+      document.getElementById("cntTotal").textContent = `${orders.length} Order`;
+
+      document.getElementById("ordersTableBody").innerHTML = orders.map(o =>
+        `<tr><td>${o.date}</td><td>${o.userEmail}</td><td>${o.serviceTitle}</td><td>${o.qty}</td><td>${formatFcfa(o.totalFcfa)}</td><td>${o.status}</td></tr>`
+      ).join("") || `<tr><td colspan="6" class="text-secondary text-center">Aucune commande.</td></tr>`;
+
+      document.getElementById("statementTableBody").innerHTML = stmts.map(s =>
+        `<tr><td>${s.date}</td><td>${s.userEmail}</td><td>${s.type}</td><td>${s.desc}</td><td>${formatFcfa(s.amountFcfa)}</td></tr>`
+      ).join("") || `<tr><td colspan="5" class="text-secondary text-center">Aucun mouvement.</td></tr>`;
+
+      document.getElementById("invoicesList").innerHTML = orders.map(o =>
+        `<div class="border border-secondary border-opacity-25 rounded p-3 d-flex justify-content-between"><div><strong>Facture #${o.id.slice(-6)}</strong> — ${o.serviceTitle}</div><span class="badge bg-primary">${formatFcfa(o.totalFcfa)}</span></div>`
+      ).join("") || `<div class="text-secondary small">Aucune facture.</div>`;
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog");
+      const isAdmin = currentUser && currentUser.role === "ADMIN";
+      const groups = {};
+      services.forEach(s => (groups[s.category] ||= []).push(s));
+      container.innerHTML = Object.entries(groups).map(([cat, list]) => `
+        <section class="panel-card p-4 mb-4">
+          <div class="section-title mb-3">${cat}</div>
+          <div class="row g-3">
+            ${list.map(s => `
+              <div class="col-lg-4 col-md-6 service-card">
+                ${isAdmin ? `<button class="btn btn-danger btn-sm btn-del-srv" data-id="${s.id}"><i class="bi bi-trash"></i></button>` : ""}
+                <div class="service-link border border-secondary border-opacity-25" data-id="${s.id}">
+                  <div class="service-thumb"><i class="bi ${s.icon||"bi-box-seam"}"></i></div>
+                  <div><div class="fw-semibold small mb-1">${s.title}</div><span class="badge bg-primary-subtle text-primary">${formatFcfa(fcfaFromUsd(s.usd))}</span></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      container.querySelectorAll(".service-link").forEach(el => el.addEventListener("click", () => {
+        activeService = services.find(x => String(x.id) === String(el.dataset.id));
+        if (!activeService) return;
+        document.getElementById("srvTitle").textContent = activeService.title;
+        document.getElementById("srvQty").value = 1;
+        document.getElementById("srvTarget").value = "";
+        refreshOrderModal();
+        serviceModal.show();
+      }));
+
+      container.querySelectorAll(".btn-del-srv").forEach(btn => btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.id;
+        if (APPS_SCRIPT_URL) await fetch(APPS_SCRIPT_URL, { method:"POST", body:JSON.stringify({ action:"deleteService", id, adminEmail:currentUser.email, adminPass:currentUser.password }) });
+        services = services.filter(x => String(x.id) !== String(id));
+        lsSet("tsdim_services", services);
+        renderCatalog();
+      }));
+    }
+
+    function refreshOrderModal() {
+      if (!activeService) return;
+      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById("srvQty").value, 10) || 1));
+      const totalFcfa = fcfaFromUsd(Number(activeService.usd) * qty);
+      document.getElementById("srvTotal").textContent = formatFcfa(totalFcfa);
+      const msg = `Commande TSDim Store : ${activeService.title} x${qty} (${formatFcfa(totalFcfa)}) — Client: ${currentUser ? currentUser.email : "Visiteur"}`;
+      document.getElementById("srvWhatsappBtn").href = `https://wa.me/${WHATSAPP_NUMBER_1}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // Recharger un client (Admin)
+    document.getElementById("creditClientForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== "ADMIN") return;
+      const userEmail = document.getElementById("creditEmail").value.trim().toLowerCase();
+      const amountFcfa = Number(document.getElementById("creditFcfa").value || 0);
+      const note = document.getElementById("creditNote").value.trim() || "Recharge validée par Admin";
+
+      if (APPS_SCRIPT_URL) {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method:"POST",
+          body:JSON.stringify({ action:"creditBalance", userEmail, amountFcfa, note, adminEmail:currentUser.email, adminPass:currentUser.password })
+        }).then(r => r.json());
+        if (!res.ok) return alert(res.error);
+      }
+
+      const users = lsGet("tsdim_users", []);
+      const u = users.find(x => x.email.toLowerCase() === userEmail);
+      if (!u) return alert("Client introuvable dans localStorage. Vérifiez l'email ou connectez-vous via Apps Script.");
+      u.balanceFcfa = Number(u.balanceFcfa || 0) + amountFcfa;
+      lsSet("tsdim_users", users);
+
+      if (currentUser.email.toLowerCase() === userEmail) {
+        currentUser.balanceFcfa = u.balanceFcfa;
+        lsSet("tsdim_session", currentUser);
+      }
+
+      const stmts = lsGet("tsdim_statements", []);
+      stmts.unshift({ date:new Date().toLocaleDateString("fr-FR"), userEmail, type:"CREDIT_ADMIN", desc:note, amountFcfa });
+      lsSet("tsdim_statements", stmts);
+
+      alert(`Solde crédité : +${formatFcfa(amountFcfa)} pour ${userEmail}`);
+      adminModal.hide();
+      updateAuthUI();
+    });
+
+    // Payer avec son solde
+    document.getElementById("srvPayBalanceBtn").addEventListener("click", async () => {
+      if (!currentUser) { serviceModal.hide(); authModal.show(); return; }
+      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById("srvQty").value, 10) || 1));
+      const totalFcfa = fcfaFromUsd(Number(activeService.usd) * qty);
+      if (Number(currentUser.balanceFcfa || 0) < totalFcfa) return alert("Solde insuffisant. Utilisez Add Balance.");
+
+      currentUser.balanceFcfa = Number(currentUser.balanceFcfa || 0) - totalFcfa;
+      lsSet("tsdim_session", currentUser);
+      const users = lsGet("tsdim_users", []);
+      const u = users.find(x => x.email === currentUser.email);
+      if (u) { u.balanceFcfa = currentUser.balanceFcfa; lsSet("tsdim_users", users); }
+
+      const order = { id:String(Date.now()), userEmail:currentUser.email, userName:currentUser.name, serviceId:activeService.id, serviceTitle:activeService.title, qty, totalFcfa, target:document.getElementById("srvTarget").value.trim(), status:"Success", date:new Date().toLocaleDateString("fr-FR") };
+      const orders = lsGet("tsdim_orders", []);
+      orders.unshift(order);
+      lsSet("tsdim_orders", orders);
+
+      if (APPS_SCRIPT_URL) {
+        try { await fetch(APPS_SCRIPT_URL, { method:"POST", body:JSON.stringify({ action:"createOrder", order }) }); } catch {}
+      }
+      serviceModal.hide();
+      updateAuthUI();
+      openAccountSection("orders");
+    });
+
+    // Demande recharge utilisateur
+    document.getElementById("addBalanceForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const amountFcfa = Number(document.getElementById("topupFcfa").value || 0);
+      const method = document.getElementById("topupMethod").value;
+      const ref = document.getElementById("topupRef").value.trim();
+      const stmts = lsGet("tsdim_statements", []);
+      stmts.unshift({ date:new Date().toLocaleDateString("fr-FR"), userEmail:currentUser.email, type:"DEMANDE_RECHARGE", desc:`${method} (Réf: ${ref})`, amountFcfa });
+      lsSet("tsdim_statements", stmts);
+      const msg = encodeURIComponent(`Recharge ${method}: ${amountFcfa} FCFA — Réf: ${ref} — Client: ${currentUser.email}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER_1}?text=${msg}`, "_blank", "noopener");
+      openAccountSection("statement");
+    });
+
+    // Auth & Navigation
+    document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); openAccountSection(el.dataset.nav); }));
+    document.getElementById("backCatalogBtn").addEventListener("click", () => { document.getElementById("viewAccount").classList.add("d-none"); document.getElementById("viewCatalog").classList.remove("d-none"); });
+    document.getElementById("logoutBtn").addEventListener("click", () => { currentUser = null; localStorage.removeItem("tsdim_session"); updateAuthUI(); });
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPass").value;
+      if (APPS_SCRIPT_URL) {
+        const res = await fetch(APPS_SCRIPT_URL, { method:"POST", body:JSON.stringify({ action:"register", name, email, password }) }).then(r=>r.json());
+        if (!res.ok) return alert(res.error);
+        currentUser = { ...res.user, password };
+      } else {
+        const users = lsGet("tsdim_users", []);
+        if (users.some(u => u.email.toLowerCase() === email)) return alert("Email déjà utilisé.");
+        currentUser = { id:String(Date.now()), name, email, password, role:"USER", balanceFcfa:0 };
+        users.push(currentUser); lsSet("tsdim_users", users);
+      }
+      lsSet("tsdim_session", currentUser); authModal.hide(); updateAuthUI(); openAccountSection("dashboard");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPass").value;
+      if (APPS_SCRIPT_URL) {
+        const res = await fetch(APPS_SCRIPT_URL, { method:"POST", body:JSON.stringify({ action:"login", email, password }) }).then(r=>r.json());
+        if (!res.ok) return alert(res.error);
+        currentUser = { ...res.user, password };
+      } else {
+        const users = lsGet("tsdim_users", []);
+        const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
+        if (!found) return alert("Identifiants invalides.");
+        currentUser = { balanceFcfa:0, ...found };
+      }
+      lsSet("tsdim_session", currentUser); authModal.hide(); updateAuthUI(); openAccountSection("dashboard");
+    });
+
+    document.getElementById("addServiceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newSrv = { id:String(Date.now()), category:document.getElementById("newCat").value.trim(), title:document.getElementById("newTitle").value.trim(), usd:parseFloat(document.getElementById("newUsd").value), delivery:document.getElementById("newDelivery").value.trim()||"Instantané", icon:document.getElementById("newIcon").value.trim()||"bi-box-seam" };
+      if (APPS_SCRIPT_URL) {
+        const res = await fetch(APPS_SCRIPT_URL, { method:"POST", body:JSON.stringify({ action:"addService", service:newSrv, adminEmail:currentUser.email, adminPass:currentUser.password }) }).then(r=>r.json());
+        if (!res.ok) return alert(res.error);
+        newSrv.id = res.id;
+      }
+      services.push(newSrv); lsSet("tsdim_services", services); e.target.reset(); adminModal.hide(); renderCatalog();
+    });
+
+    currencySelect.addEventListener("change", () => { updateAuthUI(); refreshOrderModal(); });
+    document.getElementById("srvQty").addEventListener("input", refreshOrderModal);
+
+    updateAuthUI();
+  </script>
+</body>
+</html>

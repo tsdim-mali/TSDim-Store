@@ -9,16 +9,18 @@
   <style>
     :root { --bg-main:#0f0e1a; --bg-card:#19172c; --border-soft:rgba(255,255,255,.08); --accent:#7c3aed; --accent-hover:#6d28d9; --online:#22c55e; }
     body { background-color:var(--bg-main); color:#f3f4f6; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-    .ticker-wrap { overflow:hidden; background:linear-gradient(90deg,#4c1d95,#7c3aed,#059669); padding:8px 0; white-space:nowrap; }
+    .ticker-wrap { overflow:hidden; background:linear-gradient(90deg,#16a34a,#4b5563,#be185d,#ea580c); padding:8px 0; white-space:nowrap; }
     .ticker-track { display:inline-flex; gap:28px; animation:ticker-scroll 28s linear infinite; }
     @keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
-    .ticker-item { display:inline-flex; align-items:center; gap:8px; color:#fff; font-size:.9rem; text-decoration:none; }
+    .ticker-item { display:inline-flex; align-items:center; gap:8px; color:#fff; font-size:.9rem; text-decoration:none; font-weight:500; }
     .status-badge { padding:2px 10px; border-radius:999px; font-size:.72rem; font-weight:700; text-transform:uppercase; background:var(--online); color:#052e16; }
-    .announce-bar { background:#141224; color:#e5e7eb; font-size:.88rem; padding:6px 12px; border-bottom:1px dashed rgba(34,197,94,.5); }
-    .site-header { background:rgba(25,23,44,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border-soft); position:sticky; top:0; z-index:1020; }
+    .announce-bar { background:#0b0a14; color:#e5e7eb; font-size:.88rem; padding:6px 12px; border-bottom:1px dashed rgba(34,197,94,.5); }
+    .site-header { background:linear-gradient(90deg,#5b21b6,#7c3aed,#6d28d9); border-bottom:1px solid rgba(255,255,255,.15); position:sticky; top:0; z-index:1020; }
+    .site-header .nav-link { color:rgba(255,255,255,.92); font-weight:600; font-size:.92rem; padding:8px 12px !important; border-radius:8px; white-space:nowrap; }
+    .site-header .nav-link:hover, .site-header .nav-link.active { background:rgba(255,255,255,.16); color:#fff; }
     .btn-accent { background:var(--accent); border-color:var(--accent); color:#fff; }
     .btn-accent:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:#fff; }
-    .profile-pill { background:linear-gradient(90deg,#6d28d9,#7c3aed); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:4px 14px 4px 6px; color:#fff; display:inline-flex; align-items:center; gap:10px; }
+    .profile-pill { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:4px 14px 4px 6px; color:#fff; display:inline-flex; align-items:center; gap:10px; }
     .profile-avatar { width:34px; height:34px; border-radius:50%; border:1.5px solid rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center; }
     .panel-card { background:var(--bg-card); border:1px solid var(--border-soft); border-radius:16px; overflow:hidden; }
     .section-title { border-left:4px solid var(--accent); padding-left:12px; font-size:1.05rem; font-weight:700; text-transform:uppercase; }
@@ -30,63 +32,134 @@
     .balance-hero { background:linear-gradient(135deg,#5b21b6,#7c3aed); border-radius:18px; padding:24px; color:#fff; }
     .balance-sub { background:rgba(255,255,255,.14); border-radius:12px; padding:12px 16px; }
     .stat-tile { border-radius:16px; padding:18px 20px; color:#fff; display:flex; align-items:center; gap:16px; }
+    .search-box-wrap { position:relative; }
+    .search-box-wrap .bi-search { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#9ca3af; }
+    .search-box-wrap input { padding-left:38px; border-radius:10px; }
   </style>
 </head>
 <body>
+  <!-- Bandeau statuts -->
   <div class="ticker-wrap">
     <div class="ticker-track">
-      <span class="ticker-item">Mango Panel <span class="status-badge">En ligne</span></span>
-      <span class="ticker-item">Crystal Panel <span class="status-badge">En ligne</span></span>
-      <span class="ticker-item">IRON Pro Panel <span class="status-badge">En ligne</span></span>
-      <span class="ticker-item">24H Sports <span class="status-badge">En ligne</span></span>
-      <span class="ticker-item">Mango Panel <span class="status-badge">En ligne</span></span>
-      <span class="ticker-item">Crystal Panel <span class="status-badge">En ligne</span></span>
+      <span class="ticker-item">Crystal IPV Panel <span class="status-badge">Online</span></span>
+      <span class="ticker-item">IRON IPV PRO PANEL <span class="status-badge">Online</span></span>
+      <span class="ticker-item">📺 ETV-IPTV & ETV-PRO <span class="status-badge">Online</span></span>
+      <span class="ticker-item">⚽ 24H SPORTS <span class="status-badge">Online</span></span>
+      <span class="ticker-item">Mango Panel <span class="status-badge">Online</span></span>
+      <span class="ticker-item">Crystal IPV Panel <span class="status-badge">Online</span></span>
+      <span class="ticker-item">IRON IPV PRO PANEL <span class="status-badge">Online</span></span>
+      <span class="ticker-item">📺 ETV-IPTV & ETV-PRO <span class="status-badge">Online</span></span>
+      <span class="ticker-item">⚽ 24H SPORTS <span class="status-badge">Online</span></span>
     </div>
   </div>
 
+  <!-- Barre contact -->
   <div class="announce-bar text-center">
-    🟢 Support 24/7 : <strong>Wave • Orange Money • Moov Money</strong>
-    <a href="https://wa.me/22375679586" target="_blank" rel="noopener" class="ms-2 text-success fw-semibold text-decoration-none">+223 75 67 95 86</a> |
-    <a href="https://wa.me/22360380324" target="_blank" rel="noopener" class="text-success fw-semibold text-decoration-none">+223 60 38 03 24</a>
+    🟢 Support &amp; Remote Service 24/7 — <strong>Wave • Orange Money • Moov Money</strong>
+    <a href="https://wa.me/22375679586" target="_blank" rel="noopener" class="ms-2 text-success fw-semibold text-decoration-none"><i class="bi bi-whatsapp"></i> +223 75 67 95 86</a> |
+    <a href="https://wa.me/22360380324" target="_blank" rel="noopener" class="text-success fw-semibold text-decoration-none"><i class="bi bi-whatsapp"></i> +223 60 38 03 24</a>
   </div>
 
+  <!-- Header violet avec Home, Service List, Tool Rent, App List, 24HSPORT -->
   <header class="site-header">
-    <nav class="navbar navbar-expand-lg container py-2">
-      <a class="navbar-brand fw-bold text-white" href="#viewCatalog">TSDim <span class="text-primary">Store</span></a>
-      <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
-        <select id="currencySelect" class="form-select form-select-sm w-auto">
-          <option value="XOF" selected>XOF (FCFA)</option>
-          <option value="USD">USD ($)</option>
-        </select>
-        <button id="adminPanelBtn" class="btn btn-warning btn-sm d-none" data-bs-toggle="modal" data-bs-target="#adminModal">
-          <i class="bi bi-shield-lock me-1"></i> Gérer (Admin)
-        </button>
-        <div id="userMenu" class="dropdown d-none">
-          <button class="profile-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
-            <span class="profile-avatar"><i class="bi bi-person"></i></span>
-            <span class="text-start lh-1 me-1">
-              <span id="userNameText" class="d-block fw-bold small">CLIENT</span>
-              <span id="userRoleText" class="d-block opacity-75" style="font-size:.65rem;">CUSTOMER</span>
-            </span>
-            <span class="border-start border-light border-opacity-50 ps-2 fw-bold small" id="userBalanceText">0 FCFA</span>
+    <nav class="navbar navbar-expand-xl container py-2">
+      <a class="navbar-brand fw-bold text-white d-flex align-items-center gap-2" href="#" data-cat-filter="">
+        <span class="badge bg-warning text-dark p-2"><i class="bi bi-lightning-charge-fill"></i></span>
+        <span>TSDim <span class="text-warning">Store</span></span>
+      </a>
+
+      <button class="navbar-toggler border-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto ms-xl-4 gap-1 align-items-xl-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" data-cat-filter="">🏠 Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">📋 Service List</a>
+            <ul class="dropdown-menu">
+              <li><button class="dropdown-item" data-cat-filter="">Tous les services</button></li>
+              <li><button class="dropdown-item" data-cat-filter="Services MDM">Services MDM</button></li>
+              <li><button class="dropdown-item" data-cat-filter="Firmware">Firmware</button></li>
+              <li><button class="dropdown-item" data-cat-filter="Abonnements IPTV">Abonnements IPTV</button></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-cat-filter="Meilleures ventes">🧰 Tool Rent</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">📱 App List</a>
+            <ul class="dropdown-menu">
+              <li><button class="dropdown-item" data-cat-filter="Abonnements IPTV">IPTV &amp; Panels</button></li>
+              <li><button class="dropdown-item" data-cat-filter="Ajoutés récemment">Apps &amp; Streaming</button></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-cat-filter="24H Sports">⚽ 24HSPORT</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap mt-2 mt-xl-0">
+          <select id="currencySelect" class="form-select form-select-sm w-auto">
+            <option value="XOF" selected>XOF (FCFA)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+          <button id="adminPanelBtn" class="btn btn-warning btn-sm d-none" data-bs-toggle="modal" data-bs-target="#adminModal">
+            <i class="bi bi-shield-lock me-1"></i> Gérer (Admin)
           </button>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li><button class="dropdown-item" data-nav="dashboard">Dashboard</button></li>
-            <li><button class="dropdown-item" data-nav="orders">Order History</button></li>
-            <li><button class="dropdown-item" data-nav="statement">Statement</button></li>
-            <li><button class="dropdown-item" data-nav="invoice">Invoice</button></li>
-            <li><button class="dropdown-item" data-nav="balance">Add Balance</button></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><button class="dropdown-item text-danger" id="logoutBtn">Logout</button></li>
-          </ul>
+          <div id="userMenu" class="dropdown d-none">
+            <button class="profile-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <span class="profile-avatar"><i class="bi bi-person"></i></span>
+              <span class="text-start lh-1 me-1">
+                <span id="userNameText" class="d-block fw-bold small">CLIENT</span>
+                <span id="userRoleText" class="d-block opacity-75" style="font-size:.65rem;">CUSTOMER</span>
+              </span>
+              <span class="border-start border-light border-opacity-50 ps-2 fw-bold small" id="userBalanceText">0 FCFA</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" data-nav="dashboard">Dashboard</button></li>
+              <li><button class="dropdown-item" data-nav="orders">Order History</button></li>
+              <li><button class="dropdown-item" data-nav="statement">Statement</button></li>
+              <li><button class="dropdown-item" data-nav="invoice">Invoice</button></li>
+              <li><button class="dropdown-item" data-nav="balance">Add Balance</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger" id="logoutBtn">Logout</button></li>
+            </ul>
+          </div>
+          <button id="loginOpenBtn" class="btn btn-light text-dark fw-semibold btn-sm px-3" data-bs-toggle="modal" data-bs-target="#authModal">Connexion / Inscription</button>
         </div>
-        <button id="loginOpenBtn" class="btn btn-accent btn-sm px-3" data-bs-toggle="modal" data-bs-target="#authModal">Connexion / Inscription</button>
       </div>
     </nav>
   </header>
 
   <main class="container my-4">
     <div id="viewCatalog">
+      <!-- En-tête catalogue + Barre de recherche -->
+      <div class="panel-card p-4 mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-5">
+            <h1 class="h4 fw-bold mb-1">SERVER SERVICE LIST</h1>
+            <div class="small text-secondary">Home &gt; Server Service List • <span id="serviceCountBadge">0 service</span></div>
+          </div>
+          <div class="col-lg-4">
+            <div class="search-box-wrap">
+              <i class="bi bi-search"></i>
+              <input type="search" id="searchServiceInput" class="form-control" placeholder="Search Service (ex. MDM, IPTV, Unlock...)">
+            </div>
+          </div>
+          <div class="col-lg-3 d-flex gap-2">
+            <select id="categoryFilter" class="form-select">
+              <option value="">Toutes catégories</option>
+            </select>
+            <button type="button" id="clearSearchBtn" class="btn btn-outline-secondary" title="Réinitialiser">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div id="catalog"></div>
     </div>
 
@@ -210,7 +283,7 @@
     </div>
   </div>
 
-  <!-- Modale Admin : Services + Recharger un client -->
+  <!-- Modale Admin -->
   <div class="modal fade" id="adminModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content panel-card">
@@ -242,7 +315,6 @@
               </div>
             </form>
           </div>
-
           <div class="tab-pane fade" id="admService">
             <form id="addServiceForm" class="row g-3">
               <div class="col-md-6"><label class="form-label small">Catégorie</label><input type="text" id="newCat" class="form-control" required></div>
@@ -280,13 +352,17 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJbmtcefRtI6Hw5roUcOLmQ2VnuZEIju6yjVfd3M2sHARypL4Gjbj9F7YFWbUe70nL/exec"; // Collez ici l'URL /exec de Code.gs
+    const APPS_SCRIPT_URL = ""; // Collez ici l'URL /exec de Code.gs
     const WHATSAPP_NUMBER_1 = "22375679586";
     const RATE_XOF = 600;
 
     const DEFAULT_SERVICES = [
       { id:"1", category:"Services MDM", title:"Tecno, Itel, Infinix MDM Remove by IMEI", usd:20.89, delivery:"1-24h", icon:"bi-phone-flip" },
-      { id:"2", category:"Abonnements IPTV", title:"NEO 4K PRO IPTV — 1 Mois", usd:7.5, delivery:"Instantané", icon:"bi-tv" }
+      { id:"2", category:"Abonnements IPTV", title:"NEO 4K PRO IPTV — 1 Mois", usd:7.5, delivery:"Instantané", icon:"bi-tv" },
+      { id:"3", category:"24H Sports", title:"04- 24H Sports Server code (3 Months)", usd:4.19, delivery:"Instantané", icon:"bi-trophy" },
+      { id:"4", category:"Meilleures ventes", title:"Unlock Tool Rent (6 heures)", usd:0.53, delivery:"Instantané", icon:"bi-unlock" },
+      { id:"5", category:"Firmware", title:"#6231 Request Firmware from (Tecno, Infinix, iTel) Official Care", usd:5.88, delivery:"60 Minutes", icon:"bi-cpu" },
+      { id:"6", category:"Ajoutés récemment", title:"Netflix Ultra HD — 1 écran (1 Mois)", usd:7.5, delivery:"1-12h", icon:"bi-film" }
     ];
 
     const lsGet = (k,f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
@@ -304,12 +380,21 @@
     let activeService = null;
 
     const currencySelect = document.getElementById("currencySelect");
+    const searchInput = document.getElementById("searchServiceInput");
+    const categoryFilter = document.getElementById("categoryFilter");
     const serviceModal = new bootstrap.Modal(document.getElementById("serviceModal"));
     const authModal = new bootstrap.Modal(document.getElementById("authModal"));
     const adminModal = new bootstrap.Modal(document.getElementById("adminModal"));
 
     const fcfaFromUsd = (usd) => Math.round((Number(usd) * RATE_XOF) / 50) * 50;
     const formatFcfa = (fcfa) => currencySelect.value === "USD" ? `${(Number(fcfa)/RATE_XOF).toFixed(2)} USD` : `${Number(fcfa).toLocaleString("fr-FR")} FCFA`;
+
+    function syncCategoriesSelect() {
+      const current = categoryFilter.value;
+      const cats = [...new Set(services.map(s => s.category).filter(Boolean))];
+      categoryFilter.innerHTML = `<option value="">Toutes catégories</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (cats.includes(current)) categoryFilter.value = current;
+    }
 
     function syncUsersDatalist() {
       const users = lsGet("tsdim_users", []);
@@ -327,6 +412,7 @@
         document.getElementById("userRoleText").textContent = isAdmin ? "ADMIN" : "CUSTOMER";
         document.getElementById("userBalanceText").textContent = formatFcfa(currentUser.balanceFcfa || 0);
       }
+      syncCategoriesSelect();
       syncUsersDatalist();
       renderCatalog();
       renderAccountViews();
@@ -378,8 +464,27 @@
     function renderCatalog() {
       const container = document.getElementById("catalog");
       const isAdmin = currentUser && currentUser.role === "ADMIN";
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const catFilter = categoryFilter.value;
+
+      const filtered = services.filter(s => {
+        const matchCat = !catFilter || s.category === catFilter;
+        const matchQ = !q ||
+          String(s.title || "").toLowerCase().includes(q) ||
+          String(s.category || "").toLowerCase().includes(q) ||
+          String(s.delivery || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("serviceCountBadge").textContent = `${filtered.length} service${filtered.length > 1 ? "s" : ""}`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="panel-card p-5 text-center text-secondary">Aucun service trouvé pour cette recherche.</div>`;
+        return;
+      }
+
       const groups = {};
-      services.forEach(s => (groups[s.category] ||= []).push(s));
+      filtered.forEach(s => (groups[s.category] ||= []).push(s));
       container.innerHTML = Object.entries(groups).map(([cat, list]) => `
         <section class="panel-card p-4 mb-4">
           <div class="section-title mb-3">${cat}</div>
@@ -413,6 +518,7 @@
         if (APPS_SCRIPT_URL) await fetch(APPS_SCRIPT_URL, { method:"POST", body:JSON.stringify({ action:"deleteService", id, adminEmail:currentUser.email, adminPass:currentUser.password }) });
         services = services.filter(x => String(x.id) !== String(id));
         lsSet("tsdim_services", services);
+        syncCategoriesSelect();
         renderCatalog();
       }));
     }
@@ -426,7 +532,27 @@
       document.getElementById("srvWhatsappBtn").href = `https://wa.me/${WHATSAPP_NUMBER_1}?text=${encodeURIComponent(msg)}`;
     }
 
-    // Recharger un client (Admin)
+    // Navigation par les liens du header (Home, Service List, Tool Rent, App List, 24HSPORT)
+    document.querySelectorAll("[data-cat-filter]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const cat = el.dataset.catFilter || "";
+        document.getElementById("viewAccount").classList.add("d-none");
+        document.getElementById("viewCatalog").classList.remove("d-none");
+        searchInput.value = "";
+        categoryFilter.value = cat;
+        renderCatalog();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCatalog);
+    categoryFilter.addEventListener("change", renderCatalog);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      categoryFilter.value = "";
+      renderCatalog();
+    });
+
     document.getElementById("creditClientForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser || currentUser.role !== "ADMIN") return;
@@ -444,7 +570,7 @@
 
       const users = lsGet("tsdim_users", []);
       const u = users.find(x => x.email.toLowerCase() === userEmail);
-      if (!u) return alert("Client introuvable dans localStorage. Vérifiez l'email ou connectez-vous via Apps Script.");
+      if (!u) return alert("Client introuvable dans localStorage.");
       u.balanceFcfa = Number(u.balanceFcfa || 0) + amountFcfa;
       lsSet("tsdim_users", users);
 
@@ -462,7 +588,6 @@
       updateAuthUI();
     });
 
-    // Payer avec son solde
     document.getElementById("srvPayBalanceBtn").addEventListener("click", async () => {
       if (!currentUser) { serviceModal.hide(); authModal.show(); return; }
       const qty = Math.max(1, Math.min(50, parseInt(document.getElementById("srvQty").value, 10) || 1));
@@ -488,7 +613,6 @@
       openAccountSection("orders");
     });
 
-    // Demande recharge utilisateur
     document.getElementById("addBalanceForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!currentUser) return;
@@ -503,7 +627,6 @@
       openAccountSection("statement");
     });
 
-    // Auth & Navigation
     document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); openAccountSection(el.dataset.nav); }));
     document.getElementById("backCatalogBtn").addEventListener("click", () => { document.getElementById("viewAccount").classList.add("d-none"); document.getElementById("viewCatalog").classList.remove("d-none"); });
     document.getElementById("logoutBtn").addEventListener("click", () => { currentUser = null; localStorage.removeItem("tsdim_session"); updateAuthUI(); });
@@ -551,7 +674,7 @@
         if (!res.ok) return alert(res.error);
         newSrv.id = res.id;
       }
-      services.push(newSrv); lsSet("tsdim_services", services); e.target.reset(); adminModal.hide(); renderCatalog();
+      services.push(newSrv); lsSet("tsdim_services", services); e.target.reset(); adminModal.hide(); syncCategoriesSelect(); renderCatalog();
     });
 
     currencySelect.addEventListener("change", () => { updateAuthUI(); refreshOrderModal(); });
